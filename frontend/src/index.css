@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+html {
+  background: #f5f7fb;
+  font-family: Inter, sans-serif;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+@media print {
+
+  aside,
+  nav,
+  header,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: white !important;
+  }
+
+  .print-container {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  .page-break {
+    page-break-before: always;
+  }
+}
+
+#print-report {
+  display: none;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #print-report,
+  #print-report * {
+    visibility: visible;
+  }
+
+  #print-report {
+    display: block;
+    position: absolute;
+    inset: 0;
+    background: white;
+    width: 100%;
+  }
+}
